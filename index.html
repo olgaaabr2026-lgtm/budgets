@@ -1,0 +1,792 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ЦФО IT | Бюджетирование, прогноз, исполнение — цифровой мануал</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* CSS variables — corporate IT & finance palette */
+        :root {
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --primary-dark: #0a2942;   /* deep graphite navy */
+            --primary-mid: #1e4a6e;
+            --accent-blue: #2c7da0;
+            --accent-soft: #eef2ff;
+            --gray-border: #e2e8f0;
+            --gray-text: #334155;
+            --gray-muted: #5b6e8c;
+            --success: #2b7e3a;
+            --warning: #c2410c;
+            --info: #1e6f9f;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            background: var(--bg-light);
+            color: #0f172a;
+            line-height: 1.45;
+            scroll-behavior: smooth;
+        }
+
+        /* sticky navigation */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gray-border);
+            padding: 0.9rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+            padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        .print-btn {
+            background: var(--primary-dark);
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .print-btn:hover {
+            background: var(--primary-mid);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.8rem 2rem 3rem;
+        }
+
+        /* hero */
+        .hero {
+            background: linear-gradient(135deg, #f1f5f9 0%, #ffffff 100%);
+            border-radius: var(--radius-md);
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--gray-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0 1.2rem;
+        }
+
+        .badge {
+            background: var(--accent-soft);
+            color: var(--primary-mid);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .key-teasers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .teaser {
+            background: white;
+            border-left: 4px solid var(--accent-blue);
+            padding: 0.8rem 1rem;
+            flex: 1;
+            min-width: 180px;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        /* cards & sections */
+        .section-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--gray-border);
+            padding: 1.6rem 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.2s;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* accordion headers */
+        .collapsible-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.3rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--gray-border);
+            margin-bottom: 1rem;
+        }
+        .collapsible-header h3 {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.2s;
+        }
+        .collapsible-content {
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .collapsible-content.collapsed {
+            max-height: 0 !important;
+            padding: 0 !important;
+            visibility: hidden;
+        }
+
+        /* tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            border-bottom: 1px solid var(--gray-border);
+            padding: 0.75rem 0.5rem;
+            text-align: left;
+        }
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+
+        /* tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--gray-border);
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px 30px 0 0;
+            transition: 0.2s;
+            color: var(--gray-text);
+        }
+        .tab-btn.active {
+            background: var(--primary-dark);
+            color: white;
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* tooltip */
+        .tooltip {
+            border-bottom: 1px dashed var(--accent-blue);
+            cursor: help;
+            position: relative;
+            font-weight: 500;
+        }
+        .tooltip:hover:after {
+            content: attr(data-tooltip);
+            position: absolute;
+            background: #0f172ad9;
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 8px;
+            white-space: nowrap;
+            bottom: 130%;
+            left: 0;
+            z-index: 20;
+            backdrop-filter: blur(4px);
+        }
+
+        /* role cards */
+        .role-grid, .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .role-card {
+            background: var(--bg-light);
+            padding: 1rem 1.2rem;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--accent-blue);
+            transition: 0.2s;
+        }
+        .role-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* filter buttons */
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+        .filter-btn {
+            background: #eef2ff;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active-filter {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* checklist */
+        .checklist {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .checklist li {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .checklist input {
+            width: 1.2rem;
+            height: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* progress bar dashboard */
+        .dashboard-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+        }
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        .progress-bar-bg {
+            background: #e2e8f0;
+            border-radius: 20px;
+            height: 8px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: var(--accent-blue);
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+        }
+        .progress-fill.warning {
+            background: var(--warning);
+        }
+
+        /* print styles */
+        @media print {
+            .nav-bar, .print-btn, .filter-group, .tabs, .accordion-controls, .collapsible-header .toggle-icon {
+                display: none !important;
+            }
+            .collapsible-content {
+                max-height: none !important;
+                visibility: visible !important;
+                display: block !important;
+            }
+            .section-card, .hero, .role-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            body {
+                background: white;
+                padding: 0.2in;
+            }
+            a {
+                text-decoration: none;
+                color: black;
+            }
+        }
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--gray-muted);
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-border);
+        }
+        button {
+            background: none;
+            border: none;
+        }
+        .accordion-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .ctrl-btn {
+            background: var(--primary-dark);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .highlight-row {
+            background-color: #fef3c7;
+            transition: 0.1s;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav-bar">
+    <ul class="nav-links">
+        <li><a href="#hero">Главное</a></li>
+        <li><a href="#purpose">Назначение</a></li>
+        <li><a href="#tab-section">План/Прогноз/Факт</a></li>
+        <li><a href="#budget-structure">Бюджет ЦФО</a></li>
+        <li><a href="#how-budget">Формирование</a></li>
+        <li><a href="#forecast">Прогноз</a></li>
+        <li><a href="#evaluation">Оценка</a></li>
+        <li><a href="#deviations">Отклонения</a></li>
+        <li><a href="#roles">Роли</a></li>
+        <li><a href="#rules-block">Правила</a></li>
+        <li><a href="#checklist">Чек-лист</a></li>
+    </ul>
+    <button class="print-btn" id="printButton">📄 Печать / PDF</button>
+</nav>
+
+<main class="container">
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <h1>Бюджетирование, прогнозирование<br>и оценка исполнения бюджета для ЦФО IT</h1>
+        <div class="hero-badge">
+            <span class="badge">Руководитель IT</span>
+            <span class="badge">IT-менеджеры</span>
+            <span class="badge">Владельцы статей</span>
+            <span class="badge">FP&A</span>
+        </div>
+        <div class="key-teasers">
+            <div class="teaser">🎯 <strong>План</strong> — лимит и ориентир</div>
+            <div class="teaser">📈 <strong>Прогноз</strong> — честная оценка итога</div>
+            <div class="teaser">✅ <strong>Факт</strong> — подтверждённые расходы</div>
+            <div class="teaser">⚙️ <strong>Драйверы</strong> — обоснование каждой статьи</div>
+        </div>
+    </section>
+
+    <!-- Purpose -->
+    <section id="purpose" class="section-card">
+        <div class="section-title">📌 Назначение документа</div>
+        <p>Единый практический подход для IT-подразделения: планирование, прогнозирование, контроль исполнения, анализ отклонений и корректирующие действия.</p>
+        <p style="margin-top: 0.7rem;">Для руководителя IT, IT-менеджеров, владельцев статей бюджета и сотрудников, участвующих в управлении затратами.</p>
+    </section>
+
+    <!-- TABS: План, Прогноз, Факт -->
+    <section id="tab-section" class="section-card">
+        <div class="section-title">📊 План, прогноз и факт — три управленческих показателя</div>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tab1">📋 План</button>
+            <button class="tab-btn" data-tab="tab2">🔮 Прогноз</button>
+            <button class="tab-btn" data-tab="tab3">📆 Факт</button>
+        </div>
+        <div id="tab1" class="tab-pane active">
+            <p><span class="tooltip" data-tooltip="Утвержденный бюджет на период, задает лимит и целевой ориентир">📌 План</span> — это согласованный бюджет, от которого ведется контроль.</p>
+            <p><strong>Для чего:</strong> устанавливает границы, целевые KPI, базу для сравнения.</p>
+            <div class="dashboard-metrics" style="margin-top:1rem; background:#eef2ff;">
+                <strong>Пример:</strong> Бюджет IT на год утвержден в размере 48 млн ₽, помесячная разбивка.
+            </div>
+        </div>
+        <div id="tab2" class="tab-pane">
+            <p><span class="tooltip" data-tooltip="Актуальная оценка ожидаемого результата на конец периода">📈 Прогноз</span> — это честная оценка ожидаемого итога, а не повторение плана.</p>
+            <p><strong>Правило:</strong> показывает риск перерасхода или экономии заранее. Обновляется ежемесячно.</p>
+        </div>
+        <div id="tab3" class="tab-pane">
+            <p><span class="tooltip" data-tooltip="Реально отраженные расходы за период">📉 Факт</span> — данные учета, подтверждающие понесенные расходы.</p>
+            <p><strong>Сравнение:</strong> план/факт выявляет отклонения, прогноз/факт — качество прогнозирования.</p>
+        </div>
+        <div style="margin-top: 1rem; background:#f1f5f9; padding: 0.8rem; border-radius: 12px;">
+            <strong>💡 Как это понимать на практике:</strong> План — ориентир, прогноз — управленческий радар, факт — итоговая отчетность.
+        </div>
+    </section>
+
+    <!-- Mini dashboard (без библиотек) на основе примера из методички -->
+    <div class="section-card">
+        <div class="section-title">📊 Сводка ключевых метрик (пример — по данным отчета)</div>
+        <div class="dashboard-metrics">
+            <div class="metric-item"><span>💻 Лицензии ПО (план 500k, факт 620k, прогноз 650k)</span>
+                <div class="progress-bar-bg"><div class="progress-fill" style="width: 124%; background:#c2410c;"></div></div>
+                <small>Факт/план: 124%</small>
+            </div>
+            <div class="metric-item"><span>☁️ Облачные сервисы (план 200k, факт 245k, прогноз 260k)</span>
+                <div class="progress-bar-bg"><div class="progress-fill" style="width: 122.5%; background:#c2410c;"></div></div>
+                <small>+22,5% перерасход</small>
+            </div>
+            <div class="metric-item"><span>🖥️ Ноутбуки (план 800k, факт 0, прогноз 800k) — перенос</span>
+                <div class="progress-bar-bg"><div class="progress-fill" style="width: 0%;"></div></div>
+                <small>Прогноз сохраняет ожидание</small>
+            </div>
+        </div>
+        <p style="margin-top:0.8rem; font-size:0.8rem;">*На основе данных примера: лицензии, облака, ноутбуки. Показывает важность своевременного прогноза.</p>
+    </div>
+
+    <!-- COLLAPSIBLE SECTIONS: Что входит в бюджет -->
+    <div class="accordion-controls">
+        <button class="ctrl-btn" id="expandAllBtn">📂 Показать все разделы</button>
+        <button class="ctrl-btn" id="collapseAllBtn">📁 Скрыть все разделы</button>
+    </div>
+
+    <div id="budget-structure" class="section-card collapsible-section">
+        <div class="collapsible-header" data-collapse="budgetCollapse">
+            <h3>📂 Что входит в бюджет ЦФО IT</h3>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div id="budgetCollapse" class="collapsible-content">
+            <div class="table-wrapper"><ul style="columns:2; gap:1rem; margin-bottom:1rem;">
+                <li>Лицензии и подписки</li><li>Сопровождение и техподдержка</li><li>Услуги подрядчиков</li>
+                <li>Закупка оборудования</li><li>Облачные сервисы и хостинг</li><li>Информационная безопасность</li>
+                <li>Связь и каналы</li><li>Расходные материалы</li><li>Обучение IT-персонала</li>
+                <li>Прочие ИТ-расходы</li>
+            </ul></div>
+            <div style="background:#eef2ff; padding:1rem; border-radius:12px;">
+                <strong>✅ Что обязательно по каждой статье:</strong> наименование, сумма, период возникновения, основание расчета, драйвер расхода, ответственный, комментарий по рискам.
+            </div>
+        </div>
+    </div>
+
+    <div id="how-budget" class="section-card collapsible-section">
+        <div class="collapsible-header" data-collapse="budgetFormCollapse">
+            <h3>⚙️ Как IT формирует бюджет</h3>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div id="budgetFormCollapse" class="collapsible-content">
+            <p><strong>Шаг 1.</strong> Определить состав расходов (регулярные / разовые / обязательные / управляемые).<br>
+            <strong>Шаг 2.</strong> Собрать исходные данные: факт, договоры, кол-во пользователей, планы найма, проекты, график продлений.<br>
+            <strong>Шаг 3.</strong> Рассчитать статьи через драйверы.</p>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>Статья</th><th><span class="tooltip" data-tooltip="Объективный фактор, влияющий на сумму">Драйвер</span></th></tr></thead>
+                    <tbody>
+                        <tr><td>Лицензии ПО</td><td>Количество пользователей</td></tr>
+                        <tr><td>Сопровождение систем</td><td>Количество систем / договоров</td></tr>
+                        <tr><td>Закупка ноутбуков</td><td>Новые сотрудники / замена</td></tr>
+                        <tr><td>Облачные сервисы</td><td>Объем потребления</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top:1rem; background:#f1f5f9; padding:0.8rem; border-radius:12px;">
+                <strong>🔍 5 вопросов руководителя IT:</strong> 1) Что оплачивается? 2) Почему нужно бизнесу? 3) Чем подтверждается сумма? 4) Когда возникнет? 5) Можно ли сократить/оптимизировать?
+            </div>
+        </div>
+    </div>
+
+    <div id="forecast" class="section-card collapsible-section">
+        <div class="collapsible-header" data-collapse="forecastCollapse">
+            <h3>📈 Как IT делает прогноз</h3>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div id="forecastCollapse" class="collapsible-content">
+            <p><strong>Формула:</strong> Прогноз = факт на текущую дату + ожидаемые расходы до конца периода.</p>
+            <p>Обновляется ежемесячно и при изменении: кол-во пользователей, запуск проектов, цены поставщиков, найм.</p>
+            <p><strong>Главное правило:</strong> если ожидается перерасход — показывать сразу, не подгонять под план.</p>
+        </div>
+    </div>
+
+    <div id="evaluation" class="section-card collapsible-section">
+        <div class="collapsible-header" data-collapse="evalCollapse">
+            <h3>📐 Как оценивать исполнение бюджета IT</h3>
+            <span class="toggle-icon">▼</span>
+        </div>
+        <div id="evalCollapse" class="collapsible-content">
+            <div class="table-wrapper">
+                <table><thead><tr><th>Сравнение</th><th>Показывает</th></tr></thead>
+                <tbody>
+                    <tr><td>План / Факт</td><td>Исполнение утвержденного бюджета</td></tr>
+                    <tr><td>План / Прогноз</td><td>Риск отклонения по итогам периода</td></tr>
+                    <tr><td>Прогноз / Факт</td><td>Качество прогнозирования</td></tr>
+                </tbody></table>
+            </div>
+            <p>Анализировать крупные отклонения, переносы, новые статьи, обязательные и проектные расходы.</p>
+        </div>
+    </div>
+
+    <!-- Deviations table with filter -->
+    <section id="deviations" class="section-card">
+        <div class="section-title">⚠️ Типовые причины отклонений и действия</div>
+        <div class="filter-group" id="deviationFilterGroup">
+            <button class="filter-btn active-filter" data-filter="all">Все категории</button>
+            <button class="filter-btn" data-filter="volume">📦 Объем</button>
+            <button class="filter-btn" data-filter="price">💰 Цена</button>
+            <button class="filter-btn" data-filter="term">⏳ Срок</button>
+            <button class="filter-btn" data-filter="oneoff">⚡ Разовый фактор</button>
+            <button class="filter-btn" data-filter="planerror">❌ Ошибка планирования</button>
+            <button class="filter-btn" data-filter="reflect">📛 Ошибка отражения</button>
+        </div>
+        <div class="table-wrapper">
+            <table id="deviationTable">
+                <thead><tr><th>Причина</th><th>Как выглядит</th><th>Что делать</th><th>Категория</th></tr></thead>
+                <tbody>
+                    <tr data-cat="volume"><td>Рост количества пользователей</td><td>Увеличение лицензий, учетных записей</td><td>Пересчитать прогноз, годовую потребность</td><td>Объем</td></tr>
+                    <tr data-cat="price"><td>Рост цены поставщика</td><td>Удорожание лицензий, поддержки</td><td>Пересмотреть поставщика, условия</td><td>Цена</td></tr>
+                    <tr data-cat="term"><td>Перенос поставки</td><td>Оборудование не пришло в срок</td><td>Сдвинуть прогноз, не считать экономией</td><td>Срок</td></tr>
+                    <tr data-cat="oneoff"><td>Внеплановая закупка</td><td>Срочная замена техники, авария</td><td>Раскрыть причину, влияние</td><td>Разовый фактор</td></tr>
+                    <tr data-cat="planerror"><td>Ошибка планирования</td><td>Не учли обязательное продление</td><td>Скорректировать прогноз</td><td>Ошибка планирования</td></tr>
+                    <tr data-cat="reflect"><td>Ошибка отражения</td><td>Расход сел не на ту статью</td><td>Исправить классификацию</td><td>Ошибка отражения</td></tr>
+                    <tr data-cat="volume"><td>Изменение проекта</td><td>Объем внедрения изменился</td><td>Пересчитать бюджет проекта</td><td>Объем</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Role cards -->
+    <section id="roles" class="section-card">
+        <div class="section-title">🧑‍💼 Роли и ответственность</div>
+        <div class="role-grid">
+            <div class="role-card"><strong>Руководитель IT / ЦФО</strong><br>Формирование бюджета, прогноз, объяснение отклонений.</div>
+            <div class="role-card"><strong>Владельцы статей бюджета</strong><br>Расчеты, подтверждение потребности, комментарии.</div>
+            <div class="role-card"><strong>Финансовая служба / FP&A</strong><br>Методология, календарь, проверка качества данных.</div>
+            <div class="role-card"><strong>Функциональный директор</strong><br>Решения по лимитам, приоритетам, корректирующим мерам.</div>
+        </div>
+    </section>
+
+    <!-- 8 management rules as cards -->
+    <section id="rules-block" class="section-card">
+        <div class="section-title">📋 Минимальный набор управленческих правил</div>
+        <div class="rules-grid">
+            <div class="role-card">✔️ Все значимые статьи — через драйвер.</div>
+            <div class="role-card">✔️ Разовые и регулярные расходы не смешивать.</div>
+            <div class="role-card">✔️ Перенос расхода ≠ экономия.</div>
+            <div class="role-card">✔️ Отклонение объяснять причиной, а не цифрой.</div>
+            <div class="role-card">✔️ По каждому существенному отклонению → действие.</div>
+            <div class="role-card">✔️ Прогноз обновлять регулярно, даже если «ничего не изменилось».</div>
+            <div class="role-card">✔️ Повторяющееся отклонение = системный фактор.</div>
+            <div class="role-card">✔️ Внеплановые расходы отдельно раскрывать.</div>
+        </div>
+    </section>
+
+    <!-- Interactive checklist -->
+    <section id="checklist" class="section-card">
+        <div class="section-title">✅ Ежемесячный чек-лист руководителя ЦФО IT</div>
+        <ul class="checklist" id="monthlyChecklist">
+            <li><input type="checkbox"> Подготовить данные: план, факт, обязательства, предстоящие закупки</li>
+            <li><input type="checkbox"> Обновить прогноз: факт + ожидаемые расходы до конца периода</li>
+            <li><input type="checkbox"> Выделить отклонения: крупные, по причинам (объем/цена/срок/разовый)</li>
+            <li><input type="checkbox"> Подготовить комментарии: отклонение, причина, влияние, действие</li>
+            <li><input type="checkbox"> Предложить меры: перенос, сокращение, перераспределение или корректировка лимита</li>
+        </ul>
+        <p style="font-size:0.8rem; margin-top:0.5rem;">*отмечайте выполненные шаги для контроля</p>
+    </section>
+
+    <!-- Example table (из методички) -->
+    <section class="section-card">
+        <div class="section-title">📋 Короткий пример: анализ отклонений и действия</div>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Статья</th><th>План, руб.</th><th>Факт, руб.</th><th>Прогноз, руб.</th><th>Отклонение факт-план</th><th>Причина</th><th>Действие руководителя</th></tr></thead>
+                <tbody>
+                    <tr><td>Лицензии ПО</td><td>500 000</td><td>620 000</td><td>650 000</td><td>+120 000</td><td>Новые пользователи вне плана</td><td>Пересчитать годовой прогноз, вынести на согласование</td></tr>
+                    <tr><td>Сервисная поддержка</td><td>300 000</td><td>280 000</td><td>300 000</td><td>-20 000</td><td>Смещение работ</td><td>Обновить помесячный график</td></tr>
+                    <tr><td>Ноутбуки</td><td>800 000</td><td>0</td><td>800 000</td><td>-800 000</td><td>Поставка перенесена</td><td>Не считать экономией, скорректировать прогноз</td></tr>
+                    <tr><td>Облачные сервисы</td><td>200 000</td><td>245 000</td><td>260 000</td><td>+45 000</td><td>Рост потребления</td><td>Оптимизировать потребление, проверить лимиты</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><strong>Управленческий вывод:</strong> перенос поставки не создает экономии, перерасход по лицензиям и облакам требует корректировки лимита и пересмотра драйверов. Прогноз должен честно отражать ожидаемый итог.</p>
+    </section>
+
+    <!-- Final summary block -->
+    <section class="section-card" style="background: #0a2942; color: white; border: none;">
+        <div class="section-title" style="color:white;">🎯 Принципы принятия решений для ЦФО IT</div>
+        <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between;">
+            <div style="flex:1;">1️⃣ Управляй драйверами, а не только суммами.</div>
+            <div style="flex:1;">2️⃣ Прогноз должен быть честным — риски показывать заранее.</div>
+            <div style="flex:1;">3️⃣ Отклонение = возможность корректировки, а не проблема.</div>
+        </div>
+        <div style="margin-top:1rem;">📌 <strong>Резюме:</strong> План — это обязательство, прогноз — инструмент управления, факт — основа для улучшения качества планирования. Регулярный контроль и быстрые корректирующие действия снижают риск перерасхода.</div>
+    </section>
+    <footer>© ЦФО IT — внутренний мануал по бюджетированию и прогнозированию. Актуальная версия для руководителей.</footer>
+</main>
+
+<script>
+    // TABS logic
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabId = btn.getAttribute('data-tab');
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            panes.forEach(pane => pane.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+    // ACCORDION (collapsible sections)
+    const collapsibleSections = document.querySelectorAll('.collapsible-section');
+    const contentsMap = new Map();
+    collapsibleSections.forEach(section => {
+        const header = section.querySelector('.collapsible-header');
+        const contentId = header.getAttribute('data-collapse');
+        const contentDiv = document.getElementById(contentId);
+        if(contentDiv) {
+            contentsMap.set(contentId, { content: contentDiv, isOpen: true });
+            const icon = header.querySelector('.toggle-icon');
+            header.addEventListener('click', () => {
+                const isOpen = contentDiv.classList.contains('collapsed') ? false : true;
+                if(isOpen) {
+                    contentDiv.classList.add('collapsed');
+                    icon.textContent = '▶';
+                } else {
+                    contentDiv.classList.remove('collapsed');
+                    icon.textContent = '▼';
+                }
+            });
+        }
+    });
+
+    // expand/collapse all
+    document.getElementById('expandAllBtn').addEventListener('click', () => {
+        document.querySelectorAll('.collapsible-content').forEach(c => {
+            c.classList.remove('collapsed');
+            const header = c.closest('.collapsible-section')?.querySelector('.toggle-icon');
+            if(header) header.textContent = '▼';
+        });
+    });
+    document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        document.querySelectorAll('.collapsible-content').forEach(c => {
+            c.classList.add('collapsed');
+            const header = c.closest('.collapsible-section')?.querySelector('.toggle-icon');
+            if(header) header.textContent = '▶';
+        });
+    });
+
+    // Filter deviation table by categories
+    const filterBtns = document.querySelectorAll('#deviationFilterGroup .filter-btn');
+    const tableRows = document.querySelectorAll('#deviationTable tbody tr');
+    function filterTable(category) {
+        tableRows.forEach(row => {
+            const rowCat = row.getAttribute('data-cat');
+            if(category === 'all' || rowCat === category) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        // highlight active button
+        filterBtns.forEach(btn => {
+            if(btn.getAttribute('data-filter') === category) {
+                btn.classList.add('active-filter');
+            } else {
+                btn.classList.remove('active-filter');
+            }
+        });
+    }
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const filterVal = btn.getAttribute('data-filter');
+            filterTable(filterVal);
+        });
+    });
+    // print
+    document.getElementById('printButton').addEventListener('click', () => {
+        window.print();
+    });
+    // Tooltips already via css, but ensure data-tooltip exists
+    // smooth anchor
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const target = document.getElementById(targetId);
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+    // small dashboard already done
+    // also implement initial open state for collapsibles (all expanded)
+    document.querySelectorAll('.collapsible-content').forEach(c => c.classList.remove('collapsed'));
+    document.querySelectorAll('.toggle-icon').forEach(icon => icon.textContent = '▼');
+</script>
+</body>
+</html>
